@@ -1,0 +1,81 @@
+<!--pages/mine/mine.wxml-->
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="user-info">
+    <view class="avatar"></view>
+    <view class="info">
+      <text class="name">学生用户</text>
+      <text class="role">普通用户</text>
+    </view>
+  </view>
+
+  <!-- 贡献等级 -->
+  <view class="level-card">
+    <text class="level-text">当前贡献等级：LV 2</text>
+    <view class="progress-bar">
+      <view class="progress" style="width: 60%"></view>
+      <text class="progress-text">60</text>
+    </view>
+  </view>
+
+  <!-- 数据统计 -->
+  <view class="stats-card">
+    <view class="stat-item">
+      <text class="stat-number">128</text>
+      <text class="stat-label">累计录入</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">30</text>
+      <text class="stat-label">知识图谱</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-number">520</text>
+      <text class="stat-label">积分</text>
+    </view>
+  </view>
+
+  <!-- 功能按钮 -->
+  <view class="function-grid">
+    <view class="function-item" bindtap="goToCollect">
+      <view class="icon">
+      <image src="/images/collect.png" mode="aspectFill"/>
+    </view>
+      <text class="function-text">收藏</text>
+    </view>
+    <view class="function-item" bindtap="goToFeedback">
+      <view class="icon">
+      <image src="/images/feedback.png" mode="aspectFill"/>
+    </view>
+    <text class="function-text">问题反馈</text>
+  </view>
+  <view class="function-item" bindtap="goToDatabase">
+    <view class="icon">
+      <image src="/images/database.png" mode="aspectFill"/>
+    </view>
+    <text class="function-text">校内数据库访问</text>
+  </view>
+  <view class="function-item" bindtap="goToSetting">
+    <view class="icon">
+      <image src="/images/setting.png" mode="aspectFill"/>
+    </view>
+    <text class="function-text">设置</text>
+  </view>
+  <view class="function-item" bindtap="goToRank">
+    <view class="icon">
+      <image src="/images/rank.png" mode="aspectFill"/>
+    </view>
+    <text class="function-text">积分排行榜</text>
+  </view>
+</view>
+
+  <!-- 我的上传记录 -->
+  <view class="upload-record">
+    <text class="section-title">我的上传记录</text>
+    <view class="record-empty">暂无上传记录</view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-box">
+    <button class="logout-btn" bindtap="logout">退出登录</button>
+  </view>
+</view>

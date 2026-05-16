@@ -1,0 +1,21 @@
+<!--pages/login/login.wxml-->
+<view class="login-container">
+  <view class="logo-section">
+    <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+    <view class="title">木棉智语</view>
+    <view class="subtitle">答鲤所问</view>
+  </view>
+
+  <view class="form">
+    <input class="input" placeholder="请输入学号" bindinput="onStuIdInput" />
+    <input class="input" placeholder="请输入密码" password  bindinput="onPwdInput"/>
+    
+    <view class="form-row">
+      <text class="link">立即注册</text>
+      <text class="link">忘记密码</text>
+    </view>
+
+    <button class="login-btn" bindtap="handleLogin">登录</button>
+    <button class="guest-btn" bindtap="handleGuest">以校外身份访问</button>
+  </view>
+</view>

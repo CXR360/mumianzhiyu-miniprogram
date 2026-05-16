@@ -1,0 +1,32 @@
+<!--pages/home/home.wxml-->
+<view class="container">
+  <!-- 顶部问候 -->
+  <view class="header">
+    <view class="logo-icon"></view>
+    <text class="greeting-text">你好，有什么可以帮您？</text>
+  </view>
+
+   <!-- 猜你想问 -->
+   <view class="guess-section">
+    <view class="section-title">🔥 猜你想问</view>
+    <view class="guess-list">
+      <view class="guess-item" wx:for="{{guessList}}" wx:key="index" bindtap="onGuessTap" data-question="{{item.title}}">
+        <view class="item-title">{{item.title}}</view>
+        <view class="item-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 聊天消息区（预留） -->
+  <scroll-view class="chat-area" scroll-y scroll-top="{{scrollTop}}">
+    <view class="message-list">
+      <!-- 后续聊天消息会渲染在这里 -->
+    </view>
+  </scroll-view>
+
+  <!-- 底部输入区 -->
+  <view class="input-bar">
+    <input class="input" placeholder="请输入你想问的问题..." bindinput="onInputChange" value="{{inputValue}}"/>
+    <button class="send-btn" bindtap="onSendTap">发送</button>
+  </view>
+</view>

@@ -1,0 +1,27 @@
+<!--pages/discover/discover.wxml-->
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input placeholder="搜索竞赛、资讯、热门榜..." class="search-input"/>
+  </view>
+
+  <!-- 分类标签（绑定点击事件） -->
+  <view class="tab-wrap">
+    <view class="tab-item {{tabIndex === 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0">推荐</view>
+    <view class="tab-item {{tabIndex === 1 ? 'active' : ''}}" bindtap="switchTab" data-index="1">学科竞赛</view>
+    <view class="tab-item {{tabIndex === 2 ? 'active' : ''}}" bindtap="switchTab" data-index="2">讲座动态</view>
+    <view class="tab-item {{tabIndex === 3 ? 'active' : ''}}" bindtap="switchTab" data-index="3">校园论坛</view>
+  </view>
+
+  <!-- 内容列表 -->
+  <view class="list">
+    <view class="list-item" wx:for="{{newsList}}" wx:key="id">
+      <view class="item-left">
+        <text class="title">{{item.title}}</text>
+        <text class="desc">{{item.desc}}</text>
+      </view>
+      <!-- 给图片一个默认占位图 -->
+      <image class="item-img" src="{{item.img || '/images/placeholder.png'}}" mode="aspectFill"></image>
+    </view>
+  </view>
+</view>

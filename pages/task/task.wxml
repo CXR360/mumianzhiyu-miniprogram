@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="title">鲤工清单</view>
+
+  <view class="add-box">
+    <input placeholder="输入新任务" class="input" bindinput="onTaskInput" value="{{taskText}}"/>
+    <picker class="picker" bindchange="onPriorityChange" value="{{currentPriority}}" range="{{priorityList}}">
+      <view>{{priorityList[currentPriority]}}</view>
+    </picker>
+    <button class="add-btn" bindtap="addTask">+</button>
+  </view>
+
+  <view class="task-list">
+    <view class="task-item" wx:for="{{taskList}}" wx:key="id">
+      <checkbox value="{{item.id}}" checked="{{item.done}}" bindchange="onCheckChange"/>
+      <text class="name {{item.done ? 'done' : ''}}">{{item.name}}</text>
+      <text class="priority priority-{{item.priority}}">{{item.priority}}</text>
+      <text class="del" bindtap="delTask" data-id="{{item.id}}">×</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+/* pages/database/database.wxml.wxss */
+.container{padding:40rpx;background:#f5f7fa;min-height:100vh;}
+.title{font-size:36rpx;font-weight:bold;margin-bottom:40rpx;}
+.card{background:#fff;padding:30rpx;border-radius:16rpx;margin-bottom:20rpx;}
+.card-title{font-size:30rpx;font-weight:bold;margin-bottom:10rpx;}
+.card-desc{font-size:26rpx;color:#666;}

@@ -1,0 +1,20 @@
+// pages/feedback/feedback.js.js
+Page({
+  data:{
+    typeList:["功能异常","界面问题","建议反馈","其他"],
+    typeIndex:0,
+    content:"",
+    contact:""
+  },
+  onTypeChange(e){this.setData({typeIndex:e.detail.value})},
+  onContentChange(e){this.setData({content:e.detail.value})},
+  onContactChange(e){this.setData({contact:e.detail.value})},
+  submit(){
+    if(!this.data.content){
+      wx.showToast({title:"请输入问题描述",icon:"none"})
+      return
+    }
+    wx.showToast({title:"反馈提交成功"})
+    setTimeout(()=>wx.navigateBack(),1500)
+  }
+})

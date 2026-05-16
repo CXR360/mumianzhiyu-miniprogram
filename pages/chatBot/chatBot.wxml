@@ -1,0 +1,30 @@
+<!--pages/chatBot/chatBot.wxml-->
+<view class="container">
+  <!-- 消息列表 -->
+  <scroll-view class="chat-area" scroll-y scroll-top="{{scrollTop}}">
+    <view class="message-list">
+      <view wx:if="{{messages.length === 0}}" class="welcome-tip">
+        <view class="welcome-title">木棉智语</view>
+        <view class="welcome-desc">有什么问题，随时问我~</view>
+      </view>
+
+      <view class="message-item {{item.role == 'user' ? 'user' : 'ai'}}" wx:for="{{messages}}" wx:key="index">
+        <view class="avatar {{item.role == 'user' ? 'user-avatar' : 'ai-avatar'}}"></view>
+        <view class="message-bubble {{item.role == 'user' ? 'user-bubble' : 'ai-bubble'}}">
+          <view class="bubble-text">{{item.content}}</view>
+          <view class="loading-dot" wx:if="{{item.loading}}">
+            <view class="dot"></view>
+            <view class="dot"></view>
+            <view class="dot"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 输入框 -->
+  <view class="input-bar">
+    <input class="input" placeholder="输入你的问题..." bindinput="onInputChange" value="{{inputValue}}" />
+    <button class="send-btn" bindtap="onSendTap">发送</button>
+  </view>
+</view>

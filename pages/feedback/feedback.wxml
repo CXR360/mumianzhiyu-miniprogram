@@ -1,0 +1,23 @@
+<!--pages/feedback/feedback.js.wxml-->
+<view class="container">
+  <view class="title">问题反馈</view>
+
+  <view class="form-item">
+    <text class="label">反馈类型</text>
+    <picker bindchange="onTypeChange" value="{{typeIndex}}" range="{{typeList}}">
+      <view class="picker">{{typeList[typeIndex]}}</view>
+    </picker>
+  </view>
+
+  <view class="form-item">
+    <text class="label">问题描述</text>
+    <textarea class="textarea" placeholder="请详细描述你遇到的问题..." bindinput="onContentChange" value="{{content}}"></textarea>
+  </view>
+
+  <view class="form-item">
+    <text class="label">联系方式</text>
+    <input class="input" placeholder="请输入手机号/QQ" bindinput="onContactChange" value="{{contact}}"/>
+  </view>
+
+  <button class="submit-btn" bindtap="submit">提交反馈</button>
+</view>

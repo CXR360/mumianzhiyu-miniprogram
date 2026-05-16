@@ -1,0 +1,17 @@
+<!--pages/setting/setting.wxml.wxml-->
+<view class="container">
+  <view class="title">系统设置</view>
+
+  <view class="menu-item">
+    <text>账号安全</text>
+    <text>></text>
+  </view>
+  <view class="menu-item">
+    <text>隐私设置</text>
+    <text>></text>
+  </view>
+  <view class="menu-item">
+    <text>关于我们</text>
+    <text>></text>
+  </view>
+</view>

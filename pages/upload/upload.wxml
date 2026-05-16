@@ -1,0 +1,32 @@
+<view class="container">
+  <!-- 上传图片区域 -->
+  <view class="upload-item">
+    <text class="label">上传图片</text>
+    <button class="upload-btn" bindtap="chooseImage">选择图片</button>
+    
+    <view class="preview-list" wx:if="{{images.length > 0}}">
+      <view class="preview-item" wx:for="{{images}}" wx:key="index">
+        <image src="{{item}}" mode="aspectFill"></image>
+        <view class="del" bindtap="delImage" data-index="{{index}}">×</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 上传文件区域 -->
+  <view class="upload-item">
+    <text class="label">上传文件</text>
+    <button class="upload-btn" bindtap="chooseFile">选择文件</button>
+    
+    <view class="file-list" wx:if="{{files.length > 0}}">
+      <view class="file-item" wx:for="{{files}}" wx:key="index">
+        <text class="filename">{{item.name}}</text>
+        <view class="status success">已上传</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-box">
+    <button class="submit-btn" bindtap="submitData">确认提交数据</button>
+  </view>
+</view>

@@ -1,0 +1,10 @@
+<!--pages/rank/rank.js.wxml-->
+<view class="container">
+  <view class="title">积分排行榜</view>
+
+  <view class="rank-item" wx:for="{{rankList}}" wx:key="id">
+    <view class="num">{{index+1}}</view>
+    <view class="name">{{item.name}}</view>
+    <view class="score">{{item.score}} 分</view>
+  </view>
+</view>
